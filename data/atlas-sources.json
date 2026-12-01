@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27",
+ "generated": "2026-12-01",
  "sources": {
   "clean_fuels": {
    "label": "Population using clean fuels for cooking",
@@ -85,7 +85,7 @@
    "code": "NY.GDP.PCAP.CD",
    "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
    "years": [
-    2011,
+    2025,
     2025
    ]
   },
