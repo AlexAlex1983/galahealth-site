@@ -31,6 +31,7 @@ const TOOLS = [
   { label: "Lung Check", href: "lungcheck.html" },
   { label: "Lung Health Atlas", href: "atlas.html" },
   { label: "Investment case", href: "calculator.html" },
+  { label: "Breathing Gap", href: "breathinggap.html" },
   { label: "Voices", href: "voices.html" },
   { label: "GALA Brief", href: "brief.html" },
   { label: "For partners", href: "partners.html" },
