@@ -27,14 +27,15 @@ const NAV = [
   { label: "News", href: "news.html" },
   { label: "Contact", href: "contact.html" },
 ];
+// Tools: shown in the highlighted "Tools" menu at the top, the footer and tools.html.
 const TOOLS = [
-  { label: "Lung Check", href: "lungcheck.html" },
-  { label: "Lung Health Atlas", href: "atlas.html" },
-  { label: "Investment case", href: "calculator.html" },
-  { label: "Breathing Gap", href: "breathinggap.html" },
-  { label: "Voices", href: "voices.html" },
-  { label: "GALA Brief", href: "brief.html" },
-  { label: "For partners", href: "partners.html" },
+  { label: "Lung Check", href: "lungcheck.html", desc: "2-minute check of your breathing and local air" },
+  { label: "Lung Health Atlas", href: "atlas.html", desc: "Lung health data, country by country" },
+  { label: "Investment case", href: "calculator.html", desc: "Undiagnosed COPD and the cost of finding it" },
+  { label: "Breathing Gap", href: "breathinggap.html", desc: "How unequally polluted air is shared" },
+  { label: "Voices", href: "voices.html", desc: "Stories of living with lung disease" },
+  { label: "GALA Brief", href: "brief.html", desc: "Our monthly lung health update" },
+  { label: "For partners", href: "partners.html", desc: "Add the Lung Check to your website" },
 ];
 const FOCUS = [
   { label: "Country Support", href: "countrysupport.html" },
@@ -45,6 +46,8 @@ const FOCUS = [
 (function () {
   const page = location.pathname.split("/").pop() || "index.html";
   const isActive = (href) => href === page || (page === "article.html" && href === "news.html");
+  const toolPages = ["tools.html", ...TOOLS.map((t) => t.href), "lungcheck-fr.html", "lungcheck-es.html", "lungcheck-ru.html"];
+  const onTool = toolPages.includes(page);
 
   const header = document.getElementById("site-header");
   if (header) {
@@ -55,14 +58,21 @@ const FOCUS = [
           <nav class="nav" aria-label="Main">
             ${NAV.map((n) => `<a href="${n.href}"${isActive(n.href) ? ' class="active"' : ""}>${n.label}</a>`).join("")}
           </nav>
+          <div class="nav-tools">
+            <a class="nav-tools-btn${onTool ? " active" : ""}" href="tools.html" aria-haspopup="true">Tools <span aria-hidden="true">▾</span></a>
+            <div class="nav-tools-menu" role="menu">
+              ${TOOLS.map((t) => `<a role="menuitem" href="${t.href}"${isActive(t.href) ? ' class="active"' : ""}><strong>${t.label}</strong><span>${t.desc}</span></a>`).join("")}
+              <a role="menuitem" class="all" href="tools.html">See all tools →</a>
+            </div>
+          </div>
           <a class="btn" href="mailto:${SITE.email}">Get in Touch</a>
           <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
       </header>
       <div class="mobile-menu" id="mobile-menu">
         <a href="index.html">Home</a>
+        <a class="tools-link" href="tools.html">Tools</a>${TOOLS.map((t) => `<a class="sub" href="${t.href}">${t.label}</a>`).join("")}
         ${NAV.map((n) => `<a href="${n.href}">${n.label}</a>${n.label === "Focus Areas" ? FOCUS.map((f) => `<a class="sub" href="${f.href}">${f.label}</a>`).join("") : ""}`).join("")}
-        <a href="lungcheck.html">Tools</a>${TOOLS.map((t) => `<a class="sub" href="${t.href}">${t.label}</a>`).join("")}
         <p style="margin-top:24px"><a class="btn" href="mailto:${SITE.email}" style="border:0">Get in Touch</a></p>
       </div>`;
     const burger = document.querySelector(".burger");
@@ -90,6 +100,7 @@ const FOCUS = [
             <a href="contact.html">Contact</a>
           </nav>
           <nav aria-label="Tools" class="footer-tools">
+            <a class="footer-tools-head" href="tools.html">All tools →</a>
             ${TOOLS.map((t) => `<a href="${t.href}">${t.label}</a>`).join("")}
           </nav>
           <div class="big">
