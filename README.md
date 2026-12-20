@@ -74,8 +74,3 @@ IHME (Global Burden of Disease) files can't be downloaded automatically, so the 
 2. **Monthly brief email**: in the same Apps Script editor, choose `setupMonthlyBrief` and press Run once (authorise). Sends on the 2nd of each month to the Mailing list tab.
 3. **Analytics (optional)**: create a free site at goatcounter.com (code e.g. `galahealth`) and put the code in `SITE.goatcounter` in `assets/site.js`.
 4. **Google Search Console**: add `galahealth.org` as a Domain property (DNS TXT record in Namecheap), then submit `https://galahealth.org/sitemap.xml`.
-
-## Share pictures for articles (Dec 2026)
-LinkedIn and X take a link's preview picture from the page's `og:image` and never run JavaScript, so `article.html?p=<slug>` always showed the default card.
-Each article now has a share page `news/<slug>.html` (built by `scripts/build_share_pages.py`, rebuilt automatically by the **Share pages** workflow when `data/news.json` changes) carrying the article's own picture; visitors are forwarded to the article. **Share `galahealth.org/news/<slug>.html`, not article.html.**
-Optional `ogImage` in news.json = a 1200×630 version of the picture for previews (else `image` is used). The Breathing Gap uses `assets/img/og-breathing-gap.png`, also set as the share picture of `breathinggap.html`.
