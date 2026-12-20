@@ -47,8 +47,8 @@ const FOCUS = [
   const isActive = (href) => href === page || (page === "article.html" && href === "news.html");
 
   const header = document.getElementById("site-header");
-  const toolsActive = TOOLS.some((t) => t.href === page);
-  const toolsDrop = `<div class="nav-drop"><a href="lungcheck.html" aria-haspopup="true"${toolsActive ? ' class="active"' : ""}>Tools <span class="caret" aria-hidden="true">▾</span></a><div class="nav-menu">${TOOLS.map((t) => `<a href="${t.href}"${t.href === page ? ' class="active"' : ""}>${t.label}</a>`).join("")}</div></div>`;
+  const toolsActive = page === "tools.html" || TOOLS.some((t) => t.href === page);
+  const toolsDrop = `<div class="nav-drop"><a href="tools.html" aria-haspopup="true"${toolsActive ? ' class="active"' : ""}>Tools <span class="caret" aria-hidden="true">▾</span></a><div class="nav-menu">${TOOLS.map((t) => `<a href="${t.href}"${t.href === page ? ' class="active"' : ""}>${t.label}</a>`).join("")}</div></div>`;
   if (header) {
     header.outerHTML = `
       <header class="site-header">
@@ -64,7 +64,7 @@ const FOCUS = [
       <div class="mobile-menu" id="mobile-menu">
         <a href="index.html">Home</a>
         ${NAV.map((n) => `<a href="${n.href}">${n.label}</a>${n.label === "Focus Areas" ? FOCUS.map((f) => `<a class="sub" href="${f.href}">${f.label}</a>`).join("") : ""}`).join("")}
-        <a href="lungcheck.html">Tools</a>${TOOLS.map((t) => `<a class="sub" href="${t.href}">${t.label}</a>`).join("")}
+        <a href="tools.html">Tools</a>${TOOLS.map((t) => `<a class="sub" href="${t.href}">${t.label}</a>`).join("")}
         <p style="margin-top:24px"><a class="btn" href="mailto:${SITE.email}" style="border:0">Get in Touch</a></p>
       </div>`;
     const burger = document.querySelector(".burger");
