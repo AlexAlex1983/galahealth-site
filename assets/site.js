@@ -47,13 +47,15 @@ const FOCUS = [
   const isActive = (href) => href === page || (page === "article.html" && href === "news.html");
 
   const header = document.getElementById("site-header");
+  const toolsActive = TOOLS.some((t) => t.href === page);
+  const toolsDrop = `<div class="nav-drop"><a href="lungcheck.html" aria-haspopup="true"${toolsActive ? ' class="active"' : ""}>Tools <span class="caret" aria-hidden="true">▾</span></a><div class="nav-menu">${TOOLS.map((t) => `<a href="${t.href}"${t.href === page ? ' class="active"' : ""}>${t.label}</a>`).join("")}</div></div>`;
   if (header) {
     header.outerHTML = `
       <header class="site-header">
         <div class="container">
           <a class="logo" href="index.html" aria-label="GALA Health home"><img src="${SITE.logoHeader}" alt="GALA Health"></a>
           <nav class="nav" aria-label="Main">
-            ${NAV.map((n) => `<a href="${n.href}"${isActive(n.href) ? ' class="active"' : ""}>${n.label}</a>`).join("")}
+            ${NAV.map((n) => `${n.label === "Contact" ? toolsDrop : ""}<a href="${n.href}"${isActive(n.href) ? ' class="active"' : ""}>${n.label}</a>`).join("")}
           </nav>
           <a class="btn" href="mailto:${SITE.email}">Get in Touch</a>
           <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
